@@ -32,4 +32,18 @@ void main() {
       equals(['vercel']),
     );
   });
+
+  test('next/commerce addon is no longer exposed', () {
+    final nextjs = cliConfiguration.applications
+        .singleWhere((app) => app.name == 'nextjs');
+
+    expect(
+      cliConfiguration.addons.map((addon) => addon.name),
+      isNot(contains('next/commerce')),
+    );
+    expect(
+      nextjs.questions.expand((question) => question.addonNames),
+      equals(['next/zustand', 'next/dynamic-route', 'vercel']),
+    );
+  });
 }

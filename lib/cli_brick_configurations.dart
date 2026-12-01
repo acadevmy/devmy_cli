@@ -39,12 +39,6 @@ final cliConfiguration = CliConfiguration(
         Question(
           isOptional: true,
           prompt:
-              'Which template would you like to configure for your Next.js project?',
-          addonNames: ['next/commerce'],
-        ),
-        Question(
-          isOptional: true,
-          prompt:
               'Which state management solution would you like to use in your Next.js application?',
           addonNames: ['next/zustand'],
         ),
@@ -102,12 +96,6 @@ final cliConfiguration = CliConfiguration(
     ),
   ],
   addons: [
-    AddonCommandDefinition(
-      name: 'next/commerce',
-      brick: GitPath("https://github.com/acadevmy/nextjs-commerce-addon-brick"),
-      description: "Configures the scaffold to support the ecommerce setup in your Next.js project.",
-    ),
-    
     AddonCommandDefinition(
       name: 'next/zustand',
       brick: GitPath("https://github.com/acadevmy/next-zustand-addon-brick"),
